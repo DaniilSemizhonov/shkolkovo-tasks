@@ -10,8 +10,12 @@ header{display:flex;padding-block:8px}.brand{width:min(185px,52vw);background:wh
 @media(max-width:650px){nav small{display:none}footer{font-size:15px}#play{font-size:13px}header{padding-block:4px}h1{font-size:19px}article{margin:18px 0}}
 @media(prefers-reduced-motion:reduce){article,#typing span{animation:none}}
 </style></head><body>
-<div id="notice" role="status">Загружаем прогресс…</div>
-<header inert><div class="brand"><img alt="Школково" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" src="./00125959-62ed-42a8-9b9c-f249a4a3bca7.webp"  aria-label="Школково" style="object-fit:contain;aspect-ratio:664/176;pointer-events:none"><svg style="display:none" viewBox="0 0 664 176" role="img" aria-label="Школково"><path fill="#299edb" d="M64 88 97 55 130 88 97 121Z M36 32l8-8 18 18-8 8zM92 24h11v24H92zM137 42l18-18 8 8-18 18zM139 86h23v10h-23zM137 135l8-8 18 18-8 8z"/><text x="199" y="117" textLength="430" lengthAdjust="spacingAndGlyphs" fill="#0c0929" font-family="Arial Black,Arial,sans-serif" font-weight="1000" font-size="67">ШКОЛКОВО</text></svg></div><span>Тренажёр куратора</span><button id="theme" aria-label="Сменить тему">☾</button><i>ВЫ</i></header>
+<header inert><div class="brand"><svg viewBox="50 15 486 100" role="img" aria-label="Школково" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="ray" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#78bdee"/></linearGradient><path id="k" d="M0 0h9v15h5L23 0h10L21 18l13 21H23L14 23H9v16H0Z"/><path id="o" fill-rule="evenodd" d="M18.5 0Q37 0 37 20T18.5 40 0 20 18.5 0M18.5 8Q9 8 9 20T18.5 32 28 20 18.5 8"/></defs>
+<g fill="#0099e5"><path d="M60 28l3-3 11 11-3 3zM97 25h5v12h-5zM126 36l11-11 3 3-11 11zM128 63h12v5h-12zM126 94l3-3 11 11-3 3zM60 95l10 10H60z"/>
+<path fill="url(#ray)" d="M60 84l21-21 21 21-21 21V94L71 84Z"/><path fill="#80bde8" d="M81 105V94l15-16 6 6Z"/><path fill="#c0dff7" d="M71 84l15-16 10 10-15 16Z"/>
+<path fill-rule="evenodd" d="M81 64l16-16q4-4 8 0l12 12q5 5 0 10l-15 15ZM97 57v11h11Z"/></g>
+<g fill="#39393b"><path d="M180 45h9v31h11V45h9v31h11V45h9v39h-49Z"/><use href="#k" x="240" y="45"/><use href="#o" x="278" y="45"/><path d="M319 77q6 0 8-10l4-22h25v39h-9V53h-9l-3 17q-3 16-16 14Z"/><use href="#k" x="367" y="45"/><use href="#o" x="405" y="45"/><path fill-rule="evenodd" d="M451 45h15q13 0 13 11 0 6-6 8 7 2 7 9 0 11-15 11h-14ZM460 52v9h5q5 0 5-5 0-4-6-4ZM460 68v9h5q6 0 6-5 0-4-6-4Z"/><use href="#o" x="489" y="45"/></g></svg></div><button id="theme" aria-label="Сменить тему">☾</button><i>ВЫ</i></header>
 <main inert><div class="row"><h1>Чат куратора</h1><button id="play">Показать сразу</button></div>
 <nav><b>ЕГЭ Информатика БУ · Задание № 25</b><small>Артём в сети</small></nav>
 <section aria-label="Переписка"><div id="messages" role="log"></div><div id="typing"><span></span><span></span><span></span><b>Артём печатает…</b></div></section>
@@ -32,15 +36,15 @@ function msg(name,body,stamp,mine=false){
 let a=add(log,'article','');add(a,'i',mine?'ВЫ':name.split(' ').map(x=>x[0]).join(''));let d=add(a,'div','');add(d,'b',name);add(d,'small',stamp);add(d,'p',body);return d}
 function time(){return new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
 
-let step=0,animation,instant=false
+let step=0,animation
 function show(){
 clearTimeout(animation)
 log.replaceChildren()
 step=0
 $('#typing').hidden=false
-play.textContent='Показать сразу'
+play.hidden=false
 pane.scrollTop=0
-if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches)finish()
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish()
 else animation=setTimeout(arrive,1400)
 }
 function appendMessage(){
@@ -51,7 +55,7 @@ for(const token of code.split(/(\b(?:def|for|in|if|return|else|False|print|range
 }
 step++
 $('#typing').hidden=true
-if(step===3)play.textContent='Посмотреть ещё раз'
+if(step===3)play.hidden=true
 }
 function finish(){
 clearTimeout(animation)
@@ -68,29 +72,20 @@ if(follow)pane.scrollTop=pane.scrollHeight
 animation=setTimeout(arrive,step===1?1300:2000)
 },450)
 }
-play.onclick=()=>{instant=step<3;if(instant)finish();else show();save()}
+play.onclick=finish
 $('#theme').onclick=()=>{setTheme(!dark);save()}
 let ready=false,timer,dark=false,saving=false,pending=false
 function setTheme(value){dark=value;document.body.classList.toggle('dark',dark);$('#theme').textContent=dark?'☀':'☾'}
-function notice(message,retry){
-let el=$('#notice');el.textContent=message
-if(retry)add(el,'button','Повторить').onclick=retry
-}
-
-function restore(s){instant=s?.version===2&&s.instant===true;setTheme((s?.version===1||s?.version===2)&&s.dark===true)}
+function restore(s){setTheme((s?.version===1||s?.version===2||s?.version===3)&&s.dark===true)}
 const syncError=e=>['SYNC_REQUIRED','AUTH_CHANGED'].includes(e?.code)
 async function start(sync=false){
 clearTimeout(timer);ready=pending=false
 $('header').inert=$('main').inert=true
-notice('Загружаем прогресс…')
 try{
 if(!window.Sandbox)throw {code:'NO_SDK'}
 restore(await Sandbox.load());ready=true
-notice(sync?'Прогресс обновлён. Повторите последнее действие.':'')
 }catch(e){
 if(syncError(e)&&!sync)return start(true)
-if(['NO_SDK','NOT_EMBEDDED','STORAGE_ERROR'].includes(e?.code))notice('Прогресс не сохраняется')
-else notice('Не удалось загрузить прогресс. Повторная загрузка заменит несохранённые ответы. ',()=>start())
 }
 $('header').inert=$('main').inert=false
 show()
@@ -101,11 +96,10 @@ if(!ready)return
 if(saving){pending=true;return}
 saving=true
 try{
-const state={version:2,dark,instant}
-await Sandbox.save(state);notice('')
+const state={version:3,dark}
+await Sandbox.save(state);
 }catch(e){
 if(syncError(e)){saving=false;return start(true)}
-notice(e?.status===413?'Переписка слишком длинная. Сократите черновик или начните диалог заново. ':e?.status===429?'Изменения не сохранены. Подождите немного. ':'Не удалось сохранить изменения. ',save)
 }
 saving=false
 if(pending){pending=false;save()}
